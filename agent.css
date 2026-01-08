@@ -1,0 +1,284 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #b3d7ed;
+  
+}
+ 
+ .containerbox {
+  max-width: 375px;
+  height: 100vh;
+  margin: auto;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 3px solid rgb(190, 176, 220);
+  border-radius: 10px;
+  background-image: url(robotbg.png);
+}
+
+.image img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+   border: 3px solid rgb(43, 29, 65);
+   padding: 5px;
+
+}
+ 
+
+.help-text {
+  background: #e8f1ff;
+  color: #333;
+  padding: 10px 16px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.help-text span {
+  color: #1a73e8;
+  font-weight: bold;
+}
+
+.btn {
+  width: 80%;
+  padding: 14px;
+  border: none;
+  border-radius: 25px;
+  background: #1a73e8;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
+
+
+
+/*signuppagecss*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f2f4f7;
+}
+.login-container {
+  width: 320px;
+  background: #fff;
+  text-align: center;
+  border-radius: 20px;
+  overflow: hidden;
+  padding-bottom: 30px;
+}
+.top-bar,
+.bottom-bar {
+  height: 35px;
+  background: #8fbad9;
+}
+.title {
+  margin: 30px 0;
+  padding: 10px 20px;
+  border: 3px solid #8fbad9;
+  border-radius: 20px;
+  display: inline-block;
+  font-size: 16px;
+  text-transform: capitalize;
+  
+}
+.login-button {
+  width: 85%;
+  margin: 12px auto;
+  padding: 12px;
+  border: 1px solid #0c0000;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+.login-button img {
+  width: 18px;
+}
+.login-button:hover {
+  background: #8471cd;
+}
+.title2{
+    font-size: 12px;
+}
+
+/*popupagecss*/
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+form {
+    background: #fff;
+    padding: 30px 35px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #333;
+}
+
+
+.input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+
+.input-group input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+}
+
+
+.error {
+    background: #f8d7da;
+    color: #842029;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.input-group a {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #667eea;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    justify-content: center;
+}
+
+/* Home form styles (progressive enhancement & UX) */
+#homeForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Agent page styles: make agent.html aligned and responsive */
+/* Container tweaks for better spacing */
+.bg-white {
+  max-width: 720px;
+  padding: 2rem;
+}
+
+/* Goal display area */
+#goalDisplay {
+  font-size: 1rem;
+  color: #374151; /* gray-700 */
+  background: #f8fafc; /* gray-50 */
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #e6eef7;
+  margin-bottom: 12px;
+}
+
+/* Plan area */
+#plan {
+  min-height: 100px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #eef2f7;
+  color: #334155; /* gray-700 */
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* Action buttons inline on larger screens, stacked on small */
+.bg-white > .flex {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Make .btn smaller and inline for agent actions */
+.bg-white .btn {
+  width: auto;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Distinct color for secondary buttons */
+.btn.secondary {
+  background: #e2e8f0; /* gray-200 */
+  color: #0f172a; /* gray-900 */
+}
+
+/* Ensure logout button stands out */
+.btn.logout {
+  background: #f97373; /* red-400 */
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .bg-white > .flex { flex-direction: column; }
+  .bg-white .btn { width: 100%; }
+}
+
+
+

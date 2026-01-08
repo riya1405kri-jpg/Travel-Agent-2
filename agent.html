@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent - Travel Plan</title>
+  <link rel="stylesheet" href="agent.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white shadow-lg rounded-xl p-8 max-w-xl w-full">
+    <h1 class="text-2xl font-bold text-gray-800 mb-2">🛠 Trip Plan</h1>
+
+    <p id="goalDisplay" class="text-gray-600 mb-4">Loading your travel goal…</p>
+
+    <div id="plan" class="mb-4"></div>
+
+    <div class="flex gap-2">
+      <a href="home.html" class="btn">Back to Home</a>
+      <button id="regenerateBtn" class="btn">Regenerate Plan</button>
+      <button id="logoutBtn" class="btn" style="background:#f97373">Logout</button>
+    </div>
+  </div>
+
+  <script src="javascript.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Prefer sessionStorage, fallback to query param (progressive enhancement)
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('goal');
+      const travelGoal = sessionStorage.getItem('travelGoal') || (q ? q : '');
+
+      const goalDisplay = document.getElementById('goalDisplay');
+      const planEl = document.getElementById('plan');
+
+      if (!travelGoal) {
+        goalDisplay.textContent = 'No travel goal found. Please go back and enter one.';
+        planEl.innerHTML = '';
+        return;
+      }
+
+      // Persist the goal for subsequent pages
+      sessionStorage.setItem('travelGoal', travelGoal);
+
+      goalDisplay.textContent = `Travel goal: ${travelGoal}`;
+
+      if (typeof displayTravelPlan === 'function') {
+        displayTravelPlan(travelGoal);
+      } else {
+        planEl.innerHTML = `<p>Plan for: <strong>${travelGoal}</strong></p>`;
+      }
+
+      const regen = document.getElementById('regenerateBtn');
+      if (regen) {
+        regen.addEventListener('click', function() {
+          // Very simple "regenerate" placeholder
+          const newGoal = travelGoal + ' (regenerated)';
+          sessionStorage.setItem('travelGoal', newGoal);
+          if (typeof displayTravelPlan === 'function') displayTravelPlan(newGoal);
+        });
+      }
+
+      const logout = document.getElementById('logoutBtn');
+      if (logout) logout.addEventListener('click', function() {
+        clearAuthentication();
+        window.location.href = 'signup.html';
+      });
+    });
+  </script>
+</body>
+</html>
